@@ -4,7 +4,9 @@ A standalone recreation of https://nofrills.webflow.io/, captured December 11, 2
 
 ## Preview
 
-From this directory:
+**On macOS, double-click `Preview.command` in Finder.** It starts a server on an available local port and opens the site at `http://localhost:PORT/#videos`. Keep its Terminal window open while previewing; press Control-C to stop it. This helper needs Python 3, but adds no dependency to the deployed website.
+
+Alternatively, from this directory:
 
 ```sh
 python3 -m http.server 8000 --bind 127.0.0.1
@@ -29,13 +31,14 @@ With Node.js installed:
 
 ```sh
 node --test test.mjs
+python3 -m unittest test_preview.py
 ```
 
 Checks local asset references and anchor targets, absence of Webflow and Embedly dependencies, all eight video choices, carousel wraparound, keyboard behavior, and accessible state updates.
 
 ## Deploy
 
-Upload `index.html`, `styles.css`, `script.js`, and `assets/` together to any static web host. Deploy these files at the same relative paths; there are no server routes or build settings. `README.md` and `test.mjs` do not need to be uploaded.
+Upload `index.html`, `styles.css`, `script.js`, and `assets/` together to any static web host. Deploy these files at the same relative paths; there are no server routes or build settings. `Preview.command`, `README.md`, `test.mjs`, and `test_preview.py` do not need to be uploaded.
 
 The existing Webflow site and hosting account have not been changed. The `webflow.io` subdomain stays with Webflow; use your own domain or the new host's URL when you migrate. Deploy and check the new URL before removing the old site.
 
