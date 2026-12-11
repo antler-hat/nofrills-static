@@ -14,8 +14,10 @@ test('page has local assets, valid anchors, all eight videos, and no Webflow run
   const videos = [...html.matchAll(/data-video="([^"]+)"/g)].map(match => match[1]);
   assert.equal(videos.length, 8);
   assert.equal(new Set(videos).size, 8);
-  assert.doesNotMatch(html, /webflow|embedly|jquery|website-files/i);
+  assert.doesNotMatch(html, /webflow|jquery|website-files/i);
   assert.match(html, /<noscript>/);
+  const firstEmbed = html.match(/id="video-player" src="([^"]+)"/)[1];
+  assert.equal(firstEmbed, html.match(/data-embed="([^"]+)"/)[1]);
 });
 
 test('carousel wraps, selects every video, updates accessibility, and ignores unrelated keys', () => {
@@ -24,8 +26,8 @@ test('carousel wraps, selects every video, updates accessibility, and ignores un
       setAttribute(key, value) { this.attributes[key] = value; },
       addEventListener(key, callback) { this.events[key] = callback; } };
   }
-  const buttons = [...html.matchAll(/data-video="([^"]+)" data-title="([^"]+)"/g)]
-    .map(([, video, title]) => Object.assign(element(), { dataset: { video, title } }));
+  const buttons = [...html.matchAll(/data-video="([^"]+)" data-title="([^"]+)" data-embed="([^"]+)"/g)]
+    .map(([, video, title, embed]) => Object.assign(element(), { dataset: { video, title, embed: embed.replaceAll('&amp;', '&') } }));
   buttons[0].setAttribute('aria-pressed', 'true');
   const elements = Object.fromEntries(['.slider', '#video-player', '#video-status', '#previous-video', '#next-video', '.video-controls'].map(key => [key, element()]));
   runInNewContext(readFileSync(new URL('./script.js', import.meta.url), 'utf8'), {
@@ -34,7 +36,12 @@ test('carousel wraps, selects every video, updates accessibility, and ignores un
   assert.equal(elements['.video-controls'].hidden, false);
   const player = elements['#video-player'];
   function expectVideo(index) {
-    assert.equal(player.src, `https://www.youtube.com/embed/${buttons[index].dataset.video}`);
+    assert.equal(player.src, buttons[index].dataset.embed);
+    const embed = new URL(player.src);
+    assert.equal(embed.origin, 'https://cdn.embedly.com');
+    assert.equal(embed.pathname, '/widgets/media.html');
+    assert.equal(new URL(embed.searchParams.get('src')).pathname, `/embed/${buttons[index].dataset.video}`);
+    assert.equal(new URL(embed.searchParams.get('url')).searchParams.get('v'), buttons[index].dataset.video);
     assert.equal(player.title, buttons[index].dataset.title);
     assert.equal(elements['#video-status'].textContent, `Video ${index + 1} of 8`);
     assert.equal(buttons.filter(button => button.attributes['aria-pressed'] === 'true').length, 1);

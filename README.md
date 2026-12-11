@@ -1,6 +1,6 @@
 # No Frills — static website
 
-A standalone recreation of https://nofrills.webflow.io/, captured December 11, 2026. Plain HTML, CSS, and a small JavaScript video carousel. No installation or build step, framework, Tailwind runtime, Webflow scripts, jQuery, or Embedly. Images and icons are stored locally; fonts are system fonts.
+A standalone recreation of https://nofrills.webflow.io/, captured December 11, 2026. Plain HTML, CSS, and a small JavaScript video carousel. No installation or build step, framework, Tailwind runtime, Webflow scripts, or jQuery. Images and icons are stored locally; fonts are system fonts.
 
 ## Preview
 
@@ -19,7 +19,7 @@ Open http://127.0.0.1:8000. Use an HTTP server for YouTube playback; opening the
 - `script.js`: video selection, wraparound previous/next controls, and arrow keys.
 - `assets/`: the original band photo, album artwork, and icons.
 
-Under 480px, the page uses the original stacked album layout and YouTube channel link instead of the carousel. Without JavaScript, the first embedded video and a channel link remain available. Only one YouTube iframe is used, and changing videos unloads the previous player.
+Under 480px, the page uses the original stacked album layout and YouTube channel link instead of the carousel. Without JavaScript, the first embedded video and a channel link remain available. The original Embedly video URLs are retained because direct YouTube embeds fail for some of these videos. Only one provider iframe is used, and changing videos unloads the previous player.
 
 ## Verify
 
@@ -39,4 +39,4 @@ The existing Webflow site and hosting account have not been changed. The `webflo
 
 The source's May 8, 2026 show listing is preserved verbatim, including the unlinked word “tickets.” Update this in `index.html` if it should change. External music/social/newsletter links are preserved. YouTube playback and those services still require internet access. The old Webflow-injected Google Analytics scripts are omitted; the existing Google site-verification metadata is preserved.
 
-Browser checks covered desktop and 390px phone layouts, local image loading, navigation, and video selection. YouTube loaded Drive Me and exposed playback controls after Play. The Day-to-Day reported unavailable in the local direct embed; recheck it on the final HTTPS domain. All eight original IDs are retained. Full playback of every video has not been verified.
+Browser checks cover desktop and phone layout, local images, navigation, and video selection. The carousel uses the original Embedly URLs, including their YouTube parameters, for the initial player and every selection. Browser verification confirmed all eight players load, next wraps back to the first video, and The Day-to-Day advances past 16 seconds with playback active. Full-length playback of all eight videos was not checked. External playback still depends on Embedly and YouTube.
