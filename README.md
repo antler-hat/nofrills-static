@@ -1,6 +1,6 @@
 # No Frills — static website
 
-A standalone recreation of https://nofrills.webflow.io/, captured December 11, 2026. Plain HTML, CSS, and a small JavaScript video carousel. No installation or build step, framework, Tailwind runtime, Webflow scripts, or jQuery. Images and icons are stored locally; fonts are system fonts.
+A standalone recreation of https://nofrills.webflow.io/, captured December 11, 2026. Plain HTML, CSS, and a small JavaScript video carousel. No installation or build step, framework, Tailwind runtime, Webflow scripts, jQuery, or Embedly. Images and icons are stored locally; fonts are system fonts.
 
 ## Preview
 
@@ -10,7 +10,9 @@ From this directory:
 python3 -m http.server 8000 --bind 127.0.0.1
 ```
 
-Open http://127.0.0.1:8000. Use an HTTP server for YouTube playback; opening the HTML as a file can cause player restrictions.
+Open **http://localhost:8000**. Use the hostname `localhost` for previewing: in browser testing, YouTube rejected The Day-to-Day at `http://127.0.0.1:8000` but played the same direct embed at `http://localhost:8000`. The server can remain bound to `127.0.0.1`; the browser URL determines the referring host.
+
+Opening `index.html` directly as a `file://` URL does not supply the HTTP referrer YouTube requires. Use the local web server above or deploy to your own HTTPS website. See [YouTube's embed requirements](https://developers.google.com/youtube/terms/required-minimum-functionality#embedded-player-api-client-identity).
 
 ## Edit
 
@@ -19,7 +21,7 @@ Open http://127.0.0.1:8000. Use an HTTP server for YouTube playback; opening the
 - `script.js`: video selection, wraparound previous/next controls, and arrow keys.
 - `assets/`: the original band photo, album artwork, and icons.
 
-Under 480px, the page uses the original stacked album layout and YouTube channel link instead of the carousel. Without JavaScript, the first embedded video and a channel link remain available. The original Embedly video URLs are retained because direct YouTube embeds fail for some of these videos. Only one provider iframe is used, and changing videos unloads the previous player.
+Under 480px, the page uses the original stacked album layout and YouTube channel link instead of the carousel. Without JavaScript, the first embedded video and a channel link remain available. Videos are embedded directly from `https://www.youtube.com/embed/VIDEO_ID`, without an intermediary, provider API key, or player SDK. Only one YouTube iframe is used, and changing videos unloads the previous player.
 
 ## Verify
 
@@ -29,7 +31,7 @@ With Node.js installed:
 node --test test.mjs
 ```
 
-Checks local asset references and anchor targets, absence of the Webflow runtime, all eight video choices, carousel wraparound, keyboard behavior, and accessible state updates.
+Checks local asset references and anchor targets, absence of Webflow and Embedly dependencies, all eight video choices, carousel wraparound, keyboard behavior, and accessible state updates.
 
 ## Deploy
 
@@ -39,4 +41,6 @@ The existing Webflow site and hosting account have not been changed. The `webflo
 
 The source's May 8, 2026 show listing is preserved verbatim, including the unlinked word “tickets.” Update this in `index.html` if it should change. External music/social/newsletter links are preserved. YouTube playback and those services still require internet access. The old Webflow-injected Google Analytics scripts are omitted; the existing Google site-verification metadata is preserved.
 
-Browser checks cover desktop and phone layout, local images, navigation, and video selection. The carousel uses the original Embedly URLs, including their YouTube parameters, for the initial player and every selection. Browser verification confirmed all eight players load, next wraps back to the first video, and The Day-to-Day advances past 16 seconds with playback active. Full-length playback of all eight videos was not checked. External playback still depends on Embedly and YouTube.
+External video playback depends only on YouTube. The clone does not load Webflow scripts, styles, images, fonts, or Embedly URLs.
+
+Verified in Brave at `http://localhost:8000`: all eight direct players load and advance during playback; the first and last were observed beyond 17 seconds, and the other six beyond one second. Next wraps from the last video to the first, and the page keeps one iframe. Full-length playback and production hosting have not been checked.

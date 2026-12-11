@@ -12,8 +12,7 @@ function showVideo(index) {
   videoButtons[currentVideo].setAttribute('aria-pressed', 'false');
   const button = videoButtons[next];
   button.setAttribute('aria-pressed', 'true');
-  // Keep the original provider URLs; direct YouTube embeds fail for some of these videos.
-  player.src = button.dataset.embed;
+  player.src = `https://www.youtube.com/embed/${button.dataset.video}`;
   player.title = button.dataset.title;
   status.textContent = `Video ${next + 1} of ${videoButtons.length}`;
   currentVideo = next;
