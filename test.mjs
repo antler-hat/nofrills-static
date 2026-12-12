@@ -22,7 +22,7 @@ test('IP preview redirects to localhost with port, path, query, and hash preserv
       location: { href, hostname: new URL(href).hostname, replace() { assert.fail('Unexpected redirect'); } }
     });
   }
-  assert.ok(html.indexOf('<script>') < html.indexOf('id="video-player"'));
+  assert.ok(html.indexOf('<script>') < html.indexOf('<iframe'));
 });
 
 test('page has local assets, valid anchors, all eight videos, and no Webflow or Embedly runtime', () => {
@@ -35,61 +35,34 @@ test('page has local assets, valid anchors, all eight videos, and no Webflow or 
     const nav = page.match(/<nav class="nav"[\s\S]*?<\/nav>/)[0];
     for (const target of Object.keys(pages)) assert.ok(nav.includes(`href="${target}.html"`));
     assert.ok(nav.includes(`href="${name}.html" class="link" aria-current="page"`));
-    assert.equal(page.includes('src="script.js"'), name === 'videos');
-    assert.equal(page.includes('id="video-player"'), name === 'videos');
+    assert.ok(!page.includes('src="script.js"'));
+    assert.equal(page.includes('class="video-grid"'), name === 'videos');
   }
   assert.ok(pages.index.indexOf('class="home-links"') > pages.index.indexOf('Join the'));
   for (const section of ['music', 'videos', 'shows', 'etc']) {
     assert.ok(pages[section].includes(`id="${section}"`));
     assert.ok(!pages.index.includes(`id="${section}"`));
   }
-  const videos = [...html.matchAll(/data-video="([^"]+)"/g)].map(match => match[1]);
-  assert.equal(videos.length, 8);
-  assert.equal(new Set(videos).size, 8);
-  assert.doesNotMatch(html, /webflow|embedly|jquery|website-files|data-embed|[?&]key=/i);
-  assert.match(html, /<noscript>/);
-  const firstEmbed = html.match(/id="video-player" src="([^"]+)"/)[1];
-  assert.equal(firstEmbed, `https://www.youtube.com/embed/${videos[0]}`);
-  assert.match(html, /referrerpolicy="strict-origin-when-cross-origin"/);
-  assert.doesNotMatch(readFileSync(new URL('./script.js', import.meta.url), 'utf8'), /embedly|data-embed|dataset\.embed/i);
 });
 
-test('carousel wraps, selects every video, updates accessibility, and ignores unrelated keys', () => {
-  function element() {
-    return { attributes: {}, events: {}, hidden: true,
-      setAttribute(key, value) { this.attributes[key] = value; },
-      addEventListener(key, callback) { this.events[key] = callback; } };
-  }
-  const buttons = [...html.matchAll(/data-video="([^"]+)" data-title="([^"]+)"/g)]
-    .map(([, video, title]) => Object.assign(element(), { dataset: { video, title } }));
-  buttons[0].setAttribute('aria-pressed', 'true');
-  const elements = Object.fromEntries(['.slider', '#video-player', '#video-status', '#previous-video', '#next-video', '.video-controls'].map(key => [key, element()]));
-  runInNewContext(readFileSync(new URL('./script.js', import.meta.url), 'utf8'), {
-    document: { querySelector: selector => elements[selector], querySelectorAll: () => buttons }
+test('all eight videos have headings and lazy-loaded direct players', () => {
+  const videos = [...html.matchAll(/<article class="video-item">\s*<h3>([^<]+)<\/h3>\s*<iframe ([^>]+)><\/iframe>\s*<\/article>/g)];
+  assert.equal(videos.length, 8);
+  const expectedIDs = ['YOSo15clfDg', 'CWYCi7vy2go', 'acl00z_vLMU', 'g1aoJ2pAqcA', 'vfmtMuqq17M', 'HOYsIFMA10I', '6cSRiDVHZwc', 'GYS0HtJYTcA'];
+  videos.forEach(([, title, attributes], index) => {
+    assert.ok(attributes.includes(`src="https://www.youtube.com/embed/${expectedIDs[index]}"`));
+    assert.ok(attributes.includes(`title="No Frills - ${title} (Official Music Video)"`));
+    assert.ok(attributes.includes('loading="lazy"'));
+    assert.ok(attributes.includes('referrerpolicy="strict-origin-when-cross-origin"'));
+    assert.ok(attributes.includes('allowfullscreen'));
   });
-  assert.equal(elements['.video-controls'].hidden, false);
-  const player = elements['#video-player'];
-  function expectVideo(index) {
-    const embed = new URL(player.src);
-    assert.equal(embed.origin, 'https://www.youtube.com');
-    assert.equal(embed.pathname, `/embed/${buttons[index].dataset.video}`);
-    assert.equal(embed.search, '');
-    assert.equal(player.title, buttons[index].dataset.title);
-    assert.equal(elements['#video-status'].textContent, `Video ${index + 1} of 8`);
-    assert.equal(buttons.filter(button => button.attributes['aria-pressed'] === 'true').length, 1);
-    assert.equal(buttons[index].attributes['aria-pressed'], 'true');
-  }
-  elements['#previous-video'].events.click();
-  expectVideo(7);
-  elements['#next-video'].events.click();
-  expectVideo(0);
-  buttons.forEach((button, index) => { button.events.click(); expectVideo(index); });
-  let prevented = false;
-  elements['.slider'].events.keydown({ key: 'ArrowRight', preventDefault() { prevented = true; } });
-  assert.ok(prevented);
-  expectVideo(0);
-  elements['.slider'].events.keydown({ key: 'ArrowLeft', preventDefault() {} });
-  expectVideo(7);
-  elements['.slider'].events.keydown({ key: 'Tab', preventDefault() { assert.fail('Tab must keep native behavior'); } });
-  expectVideo(7);
+  assert.doesNotMatch(html, /webflow|embedly|jquery|website-files|data-embed|[?&]key=|carousel|video-controls/i);
+});
+
+test('video grid has two columns, collapses to one, and keeps widescreen players visible', () => {
+  const css = readFileSync(new URL('./styles.css', import.meta.url), 'utf8');
+  assert.match(css, /\.video-grid\s*\{[^}]*grid-template-columns: repeat\(2, minmax\(0, 1fr\)\)/);
+  assert.match(css, /@media \(max-width: 767px\)\s*\{\s*\.video-grid\s*\{ grid-template-columns: 1fr;/);
+  assert.match(css, /\.video-item iframe\s*\{[^}]*width: 100%;[^}]*aspect-ratio: 16 \/ 9;/);
+  assert.doesNotMatch(css, /\.video-(?:grid|item)[^{]*\{[^}]*display: none/);
 });

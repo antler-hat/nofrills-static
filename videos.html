@@ -17,33 +17,47 @@
     <link rel="icon" href="assets/favicon.jpg" type="image/jpeg">
     <link rel="apple-touch-icon" href="assets/apple-touch-icon.jpg">
     <link rel="stylesheet" href="styles.css">
-    <script src="script.js" defer></script>
   </head>
   <body>
     <header><h1 class="heading-1">no frills :)</h1></header>
     <nav class="nav" aria-label="Main navigation"><a href="index.html" class="link">Home</a>... <a href="music.html" class="link">Music</a>... <a href="videos.html" class="link" aria-current="page">Videos</a>... <a href="shows.html" class="link">Shows</a>... <a href="etc.html" class="link">Etc</a>...</nav>
-    <main class="container">
+    <main class="container videos-container">
       <h2 id="videos" class="heading-2">Videos</h2>
-      <section class="slider" aria-label="Music videos" aria-roledescription="carousel">
-        <iframe id="video-player" src="https://www.youtube.com/embed/YOSo15clfDg" title="No Frills - The Day-to-Day (Official Music Video)" width="620" height="348" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe>
-        <div class="video-controls" hidden>
-          <button type="button" class="pagination-arrowbutton" id="previous-video" aria-label="Previous video"></button>
-          <div class="slide-nav" aria-label="Choose a video">
-            <button type="button" data-video="YOSo15clfDg" data-title="No Frills - The Day-to-Day (Official Music Video)" aria-label="Show video 1 of 8" aria-pressed="true"></button>
-            <button type="button" data-video="CWYCi7vy2go" data-title="No Frills - Drive Me (Official Music Video)" aria-label="Show video 2 of 8" aria-pressed="false"></button>
-            <button type="button" data-video="acl00z_vLMU" data-title="No Frills - Video 3" aria-label="Show video 3 of 8" aria-pressed="false"></button>
-            <button type="button" data-video="g1aoJ2pAqcA" data-title="No Frills - Copy Cat (Official Music Video)" aria-label="Show video 4 of 8" aria-pressed="false"></button>
-            <button type="button" data-video="vfmtMuqq17M" data-title="No Frills - Dark Horse (Official Music Video)" aria-label="Show video 5 of 8" aria-pressed="false"></button>
-            <button type="button" data-video="HOYsIFMA10I" data-title="No Frills - Drip" aria-label="Show video 6 of 8" aria-pressed="false"></button>
-            <button type="button" data-video="6cSRiDVHZwc" data-title="No Frills - Video 7" aria-label="Show video 7 of 8" aria-pressed="false"></button>
-            <button type="button" data-video="GYS0HtJYTcA" data-title="No Frills - Video 8" aria-label="Show video 8 of 8" aria-pressed="false"></button>
-          </div>
-          <button type="button" class="pagination-arrowbutton" id="next-video" aria-label="Next video"></button>
-        </div>
-        <span id="video-status" class="visually-hidden" aria-live="polite">Video 1 of 8</span>
+      <section class="video-grid" aria-label="Music videos">
+        <article class="video-item">
+          <h3>The Day-to-Day</h3>
+          <iframe src="https://www.youtube.com/embed/YOSo15clfDg" title="No Frills - The Day-to-Day (Official Music Video)" width="620" height="348" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe>
+        </article>
+        <article class="video-item">
+          <h3>Drive Me</h3>
+          <iframe src="https://www.youtube.com/embed/CWYCi7vy2go" title="No Frills - Drive Me (Official Music Video)" width="620" height="348" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe>
+        </article>
+        <article class="video-item">
+          <h3>Shopping in the Toothpaste Aisle</h3>
+          <iframe src="https://www.youtube.com/embed/acl00z_vLMU" title="No Frills - Shopping in the Toothpaste Aisle (Official Music Video)" width="620" height="348" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe>
+        </article>
+        <article class="video-item">
+          <h3>Copy Cat</h3>
+          <iframe src="https://www.youtube.com/embed/g1aoJ2pAqcA" title="No Frills - Copy Cat (Official Music Video)" width="620" height="348" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe>
+        </article>
+        <article class="video-item">
+          <h3>Darkhorse</h3>
+          <iframe src="https://www.youtube.com/embed/vfmtMuqq17M" title="No Frills - Darkhorse (Official Music Video)" width="620" height="348" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe>
+        </article>
+        <article class="video-item">
+          <h3>Drip</h3>
+          <iframe src="https://www.youtube.com/embed/HOYsIFMA10I" title="No Frills - Drip (Official Music Video)" width="620" height="348" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe>
+        </article>
+        <article class="video-item">
+          <h3>Ice Cream Cone</h3>
+          <iframe src="https://www.youtube.com/embed/6cSRiDVHZwc" title="No Frills - Ice Cream Cone (Official Music Video)" width="620" height="348" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe>
+        </article>
+        <article class="video-item">
+          <h3>Real Thing</h3>
+          <iframe src="https://www.youtube.com/embed/GYS0HtJYTcA" title="No Frills - Real Thing (Official Music Video)" width="620" height="348" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe>
+        </article>
       </section>
-      <noscript><p>Find all eight videos on <a href="https://www.youtube.com/c/nofrillstheband">our YouTube channel</a>.</p></noscript>
-      <p class="video-fallback">Find em on <a href="https://www.youtube.com/c/nofrillstheband" class="link">our YouTube channel</a></p>
+      <p>Here is <a href="https://www.youtube.com/c/nofrillstheband" class="link">our YouTube channel</a></p>
     </main>
   </body>
 </html>

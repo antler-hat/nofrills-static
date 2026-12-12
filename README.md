@@ -1,6 +1,6 @@
 # No Frills — static website
 
-A standalone recreation of https://nofrills.webflow.io/, captured December 11, 2026. Plain HTML, CSS, and a small JavaScript video carousel. No installation or build step, framework, Tailwind runtime, Webflow scripts, jQuery, or Embedly. Images and icons are stored locally; fonts are system fonts.
+A standalone recreation of https://nofrills.webflow.io/, captured December 11, 2026. Plain HTML and CSS with a responsive video grid. No installation or build step, framework, Tailwind runtime, Webflow scripts, jQuery, or Embedly. Images and icons are stored locally; fonts are system fonts.
 
 ## Preview
 
@@ -19,12 +19,11 @@ Opening `index.html` directly as a `file://` URL does not supply the HTTP referr
 ## Edit
 
 - `index.html`: home page with band photo, introduction, newsletter, and section links.
-- `music.html`, `videos.html`, `shows.html`, `etc.html`: individual sections. Every page has a sticky navigation bar; video IDs/titles live in `videos.html`.
+- `music.html`, `videos.html`, `shows.html`, `etc.html`: individual sections. Every page has a navigation bar; video IDs/titles live in `videos.html`.
 - `styles.css`: layout and responsive styling, matched to the original site.
-- `script.js`: video selection, wraparound previous/next controls, and arrow keys.
 - `assets/`: the original band photo, album artwork, and icons.
 
-Under 480px, the page uses the original stacked album layout and YouTube channel link instead of the carousel. Without JavaScript, the first embedded video and a channel link remain available. Videos are embedded directly from `https://www.youtube.com/embed/VIDEO_ID`, without an intermediary, provider API key, or player SDK. Only one YouTube iframe is used, and changing videos unloads the previous player.
+Videos appear in two columns, collapsing to one column at 767px and below, with a title above each player. All eight direct YouTube embeds work without JavaScript and use lazy loading to defer offscreen players. The album layout stacks below 480px.
 
 ## Verify
 
@@ -35,11 +34,11 @@ node --test test.mjs
 python3 -m unittest test_preview.py
 ```
 
-Checks local asset references and anchor targets, absence of Webflow and Embedly dependencies, all eight video choices, carousel wraparound, keyboard behavior, and accessible state updates.
+Checks local asset references and anchor targets, absence of Webflow and Embedly dependencies, all eight titled video embeds, and responsive grid styling.
 
 ## Deploy
 
-Upload all five HTML pages, `styles.css`, `script.js`, and `assets/` together to any static web host. Deploy these files at the same relative paths; there are no server routes or build settings. `Preview.command`, `README.md`, `test.mjs`, and `test_preview.py` do not need to be uploaded.
+Upload all five HTML pages, `styles.css`, and `assets/` together to any static web host. Deploy these files at the same relative paths; there are no server routes or build settings. `Preview.command`, `README.md`, `test.mjs`, and `test_preview.py` do not need to be uploaded.
 
 The existing Webflow site and hosting account have not been changed. The `webflow.io` subdomain stays with Webflow; use your own domain or the new host's URL when you migrate. Deploy and check the new URL before removing the old site.
 
@@ -47,4 +46,4 @@ The Shows section currently says “None right now.” Update this in `shows.htm
 
 External video playback depends only on YouTube. The clone does not load Webflow scripts, styles, images, fonts, or Embedly URLs.
 
-Verified in Brave at `http://localhost:8000`: all eight direct players load and advance during playback; the first and last were observed beyond 17 seconds, and the other six beyond one second. Next wraps from the last video to the first, and the page keeps one iframe. Full-length playback and production hosting have not been checked.
+The previous carousel was verified playing all eight videos locally. Playback in the new grid and production hosting have not been checked.
