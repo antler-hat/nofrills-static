@@ -2,6 +2,14 @@
 <html lang="en">
   <head>
     <meta charset="utf-8">
+    <script>
+      // YouTube rejects the first video when the referring host is a loopback IP.
+      if (location.hostname === '127.0.0.1') {
+        const previewURL = new URL(location.href);
+        previewURL.hostname = 'localhost';
+        location.replace(previewURL.href);
+      }
+    </script>
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>NO FRILLS (the band from Toronto)</title>
     <meta name="description" content="No Frills is a band from Toronto. Listen to Sad Clown, Downward Dog, and Nice To Meet You. Music, videos, shows, and ways to say hello.">

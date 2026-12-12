@@ -12,7 +12,7 @@ Alternatively, from this directory:
 python3 -m http.server 8000 --bind 127.0.0.1
 ```
 
-Open **http://localhost:8000**. Use the hostname `localhost` for previewing: in browser testing, YouTube rejected The Day-to-Day at `http://127.0.0.1:8000` but played the same direct embed at `http://localhost:8000`. The server can remain bound to `127.0.0.1`; the browser URL determines the referring host.
+Open **http://localhost:8000**. The page automatically redirects `127.0.0.1` previews to `localhost`, keeping the port, path, query, and hash: in browser testing, YouTube rejected The Day-to-Day at `http://127.0.0.1:8000` but played the same direct embed at `http://localhost:8000`. The server can remain bound to `127.0.0.1`; the browser URL determines the referring host. Without JavaScript, open the `localhost` URL directly.
 
 Opening `index.html` directly as a `file://` URL does not supply the HTTP referrer YouTube requires. Use the local web server above or deploy to your own HTTPS website. See [YouTube's embed requirements](https://developers.google.com/youtube/terms/required-minimum-functionality#embedded-player-api-client-identity).
 

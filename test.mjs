@@ -5,6 +5,25 @@ import { runInNewContext } from 'node:vm';
 
 const html = readFileSync(new URL('./index.html', import.meta.url), 'utf8');
 
+test('IP preview redirects to localhost with port, path, query, and hash preserved', () => {
+  const redirect = html.match(/<script>([\s\S]*?)<\/script>/)[1];
+  for (const href of ['http://127.0.0.1:8000/?preview=1#videos', 'http://127.0.0.1:9000/band/']) {
+    let destination;
+    runInNewContext(redirect, {
+      URL,
+      location: { href, hostname: new URL(href).hostname, replace(value) { destination = value; } }
+    });
+    assert.equal(destination, href.replace('127.0.0.1', 'localhost'));
+  }
+  for (const href of ['http://localhost:8000/', 'https://nofrills.example/']) {
+    runInNewContext(redirect, {
+      URL,
+      location: { href, hostname: new URL(href).hostname, replace() { assert.fail('Unexpected redirect'); } }
+    });
+  }
+  assert.ok(html.indexOf('<script>') < html.indexOf('id="video-player"'));
+});
+
 test('page has local assets, valid anchors, all eight videos, and no Webflow or Embedly runtime', () => {
   const ids = new Set([...html.matchAll(/\bid="([^"]+)"/g)].map(match => match[1]));
   for (const [, anchor] of html.matchAll(/href="#([^"]+)"/g)) assert.ok(ids.has(anchor), anchor);
