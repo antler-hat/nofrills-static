@@ -24,9 +24,6 @@ a:focus-visible, button:focus-visible { outline: 2px solid blue; outline-offset:
   font: italic bold 56px/110% "Times New Roman", Times, Baskerville, Georgia, serif;
 }
 .nav {
-  position: sticky;
-  top: 0;
-  z-index: 1;
   margin: 0 0 2rem;
   padding: 1rem 10px;
   background: #fff;
