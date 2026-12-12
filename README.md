@@ -42,7 +42,7 @@ Upload `index.html`, `styles.css`, `script.js`, and `assets/` together to any st
 
 The existing Webflow site and hosting account have not been changed. The `webflow.io` subdomain stays with Webflow; use your own domain or the new host's URL when you migrate. Deploy and check the new URL before removing the old site.
 
-The source's May 8, 2026 show listing is preserved verbatim, including the unlinked word “tickets.” Update this in `index.html` if it should change. External music/social/newsletter links are preserved. YouTube playback and those services still require internet access. The old Webflow-injected Google Analytics scripts are omitted; the existing Google site-verification metadata is preserved.
+The Shows section currently says “None right now.” Update this in `index.html` when a show is announced. External music/social/newsletter links are preserved. YouTube playback and those services still require internet access. The old Webflow-injected Google Analytics scripts are omitted; the existing Google site-verification metadata is preserved.
 
 External video playback depends only on YouTube. The clone does not load Webflow scripts, styles, images, fonts, or Embedly URLs.
 
