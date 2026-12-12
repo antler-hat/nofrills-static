@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <script>
+      // YouTube rejects the first video when the referring host is a loopback IP.
+      if (location.hostname === '127.0.0.1') {
+        const previewURL = new URL(location.href);
+        previewURL.hostname = 'localhost';
+        location.replace(previewURL.href);
+      }
+    </script>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Music — NO FRILLS (the band from Toronto)</title>
+    <meta name="description" content="No Frills is a band from Toronto. Listen to Sad Clown, Downward Dog, and Nice To Meet You. Music, videos, shows, and ways to say hello.">
+    <meta name="google-site-verification" content="rSI_KP7kyBj4-b7liaTFoXab6O0eyThw1zMPyr-D_ok">
+    <link rel="icon" href="assets/favicon.jpg" type="image/jpeg">
+    <link rel="apple-touch-icon" href="assets/apple-touch-icon.jpg">
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <header><h1 class="heading-1">no frills :)</h1></header>
+    <nav class="nav" aria-label="Main navigation"><a href="index.html" class="link">Home</a>... <a href="music.html" class="link" aria-current="page">Music</a>... <a href="videos.html" class="link">Videos</a>... <a href="shows.html" class="link">Shows</a>... <a href="etc.html" class="link">Etc</a>...</nav>
+    <main class="container">
+      <div>
+        <h2 id="music" class="heading-2">Music</h2>
+        <div class="album-item">
+          <div class="album-artwork">
+            <img src="assets/sad-clown.jpg" loading="lazy" width="400" height="400" alt="Artwork for the No Frills album Sad Clown" class="album-image"/>
+          </div>
+          <div class="album-details">
+            <h3 class="album-title">Sad Clown</h3>
+            <p class="album-year">LP - 2025</p>
+            <p class="album-listenlabel">→ <a href="https://nofrillsmusic.bandcamp.com/album/sad-clown" target="_blank" rel="noopener noreferrer" class="link">Bandcamp</a></p>
+            <p class="album-listenlabel">→ <a href="https://open.spotify.com/album/3xAAK7lJa20DZAvPoELthP?si=w9rEpDNaQrihYmOsvez65w" target="_blank" rel="noopener noreferrer" class="link">Spotify</a></p>
+          </div>
+        </div>
+        <div class="album-item">
+          <div class="album-artwork">
+            <img src="assets/downward-dog.jpg" loading="lazy" width="400" height="400" alt="Artwork for the No Frills album Downward Dog" class="album-image"/>
+          </div>
+          <div class="album-details">
+            <h3 class="album-title">Downward Dog</h3>
+            <p class="album-year">LP - 2022</p>
+            <p class="album-listenlabel">→ <a href="https://nofrillsmusic.bandcamp.com/album/downward-dog" target="_blank" rel="noopener noreferrer" class="link">Bandcamp</a></p>
+            <p class="album-listenlabel">→ <a href="https://open.spotify.com/album/62MPUQu2NwxzaWUgJO8Mnn?si=iBC-fJBzSnKNv0VRz_KI0Q" target="_blank" rel="noopener noreferrer" class="link">Spotify</a></p>
+          </div>
+        </div>
+        <div class="album-item">
+          <div class="album-artwork">
+            <img src="assets/nice-to-meet-you.jpg" loading="lazy" width="400" height="400" alt="Artwork for the No Frills album Nice To Meet You" class="album-image"/>
+          </div>
+          <div class="album-details">
+            <h3 class="album-title">Nice To Meet You</h3>
+            <p class="album-year">EP - 2018</p>
+            <p class="album-listenlabel">→ <a href="https://nofrillsmusic.bandcamp.com/album/nice-to-meet-you" target="_blank" rel="noopener noreferrer" class="link">Bandcamp</a></p>
+            <p class="album-listenlabel">→ <a href="https://open.spotify.com/album/3eJ7raLnbXgfhcw2VAomzY?si=J2c96gyDS-G4OrbVE8cNIQ" target="_blank" rel="noopener noreferrer" class="link">Spotify</a></p>
+          </div>
+        </div>
+      </div>
+    </main>
+  </body>
+</html>

@@ -7,7 +7,7 @@ import webbrowser
 
 handler = partial(SimpleHTTPRequestHandler, directory=str(Path(__file__).resolve().parent))
 with ThreadingHTTPServer(("127.0.0.1", 0), handler) as server:
-    url = f"http://localhost:{server.server_port}/#videos"
+    url = f"http://localhost:{server.server_port}/"
     print(f"No Frills preview: {url}", flush=True)
     print("Keep this window open while previewing. Press Control-C to stop.", flush=True)
     if not webbrowser.open(url):

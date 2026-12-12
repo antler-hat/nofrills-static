@@ -13,7 +13,7 @@ class PreviewTest(unittest.TestCase):
         def serve_one_request(server):
             self.assertEqual(server.server_address[0], "127.0.0.1")
             url = opener.call_args[0][0]
-            self.assertEqual(url, f"http://localhost:{server.server_port}/#videos")
+            self.assertEqual(url, f"http://localhost:{server.server_port}/")
             request = Thread(target=server.handle_request, daemon=True)
             request.start()
             try:

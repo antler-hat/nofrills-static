@@ -23,7 +23,21 @@ a:focus-visible, button:focus-visible { outline: 2px solid blue; outline-offset:
   text-align: center;
   font: italic bold 56px/110% "Times New Roman", Times, Baskerville, Georgia, serif;
 }
-.nav { margin: 2rem 0 2.5rem; text-align: center; font-size: 2.2rem; line-height: 120%; }
+.nav {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  margin: 0 0 2rem;
+  padding: 1rem 10px;
+  background: #fff;
+  text-align: center;
+  font-size: clamp(1rem, 4.5vw, 2.2rem);
+  line-height: 140%;
+}
+.nav a[aria-current="page"] { color: #000; }
+.home-links { margin-top: 2rem; line-height: 160%; }
+.container > .heading-2:first-child,
+.container > div:first-child > .heading-2:first-child { margin-top: 1rem; }
 .heading-2 { margin: 72px 0 24px; font-size: 3rem; line-height: 110%; font-weight: 400; }
 .text-serif { font-family: "Times New Roman", Times, Baskerville, Georgia, serif; }
 .margin-top-md { margin-top: 1rem; }

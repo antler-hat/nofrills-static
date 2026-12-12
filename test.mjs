@@ -3,7 +3,8 @@ import assert from 'node:assert/strict';
 import { readFileSync, existsSync } from 'node:fs';
 import { runInNewContext } from 'node:vm';
 
-const html = readFileSync(new URL('./index.html', import.meta.url), 'utf8');
+const pages = Object.fromEntries(['index', 'music', 'videos', 'shows', 'etc'].map(name => [name, readFileSync(new URL(`./${name}.html`, import.meta.url), 'utf8')]));
+const html = pages.videos;
 
 test('IP preview redirects to localhost with port, path, query, and hash preserved', () => {
   const redirect = html.match(/<script>([\s\S]*?)<\/script>/)[1];
@@ -25,10 +26,22 @@ test('IP preview redirects to localhost with port, path, query, and hash preserv
 });
 
 test('page has local assets, valid anchors, all eight videos, and no Webflow or Embedly runtime', () => {
-  const ids = new Set([...html.matchAll(/\bid="([^"]+)"/g)].map(match => match[1]));
-  for (const [, anchor] of html.matchAll(/href="#([^"]+)"/g)) assert.ok(ids.has(anchor), anchor);
-  for (const [, asset] of html.matchAll(/(?:src|href)="((?:assets\/|styles\.|script\.)[^"]+)"/g)) {
-    assert.ok(existsSync(new URL(asset, import.meta.url)), asset);
+  for (const [name, page] of Object.entries(pages)) {
+    const ids = new Set([...page.matchAll(/\bid="([^"]+)"/g)].map(match => match[1]));
+    for (const [, anchor] of page.matchAll(/href="#([^"]+)"/g)) assert.ok(ids.has(anchor), anchor);
+    for (const [, asset] of page.matchAll(/(?:src|href)="((?:assets\/|styles\.|script\.)[^"]+)"/g)) {
+      assert.ok(existsSync(new URL(asset, import.meta.url)), asset);
+    }
+    const nav = page.match(/<nav class="nav"[\s\S]*?<\/nav>/)[0];
+    for (const target of Object.keys(pages)) assert.ok(nav.includes(`href="${target}.html"`));
+    assert.ok(nav.includes(`href="${name}.html" class="link" aria-current="page"`));
+    assert.equal(page.includes('src="script.js"'), name === 'videos');
+    assert.equal(page.includes('id="video-player"'), name === 'videos');
+  }
+  assert.ok(pages.index.indexOf('class="home-links"') > pages.index.indexOf('Join the'));
+  for (const section of ['music', 'videos', 'shows', 'etc']) {
+    assert.ok(pages[section].includes(`id="${section}"`));
+    assert.ok(!pages.index.includes(`id="${section}"`));
   }
   const videos = [...html.matchAll(/data-video="([^"]+)"/g)].map(match => match[1]);
   assert.equal(videos.length, 8);
